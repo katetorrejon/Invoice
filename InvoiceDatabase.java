@@ -91,12 +91,12 @@ public class InvoiceDatabase {
         ArrayList<Invoice> invoices = getInvoices(customer);
         String updateQuery = "UPDATE receivable SET payment = payment + ? WHERE invno = ?";
         boolean updated = false;
-        int paid;
 
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement preparedStatement = conn.prepareStatement(updateQuery)) {
 
             for (Invoice invoice : invoices) {
+                int paid;
 
                 if (payment >= invoice.calculateBalance()) {
                     paid = invoice.calculateBalance();
